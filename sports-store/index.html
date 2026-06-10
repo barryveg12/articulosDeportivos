@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SportX - Artículos Deportivos de Alto Rendimiento</title>
+    <meta name="description" content="Encuentra los mejores artículos deportivos, ropa y accesorios para llevar tu rendimiento al siguiente nivel.">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Outfit:wght@700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #ff3e00;
+            --secondary-color: #1a1a1a;
+            --bg-color: #0f0f0f;
+            --text-color: #ffffff;
+            --text-muted: #a0a0a0;
+            --card-bg: rgba(255, 255, 255, 0.05);
+            --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Navbar */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(15, 15, 15, 0.85);
+            backdrop-filter: blur(12px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            transition: var(--transition);
+        }
+
+        .logo {
+            font-family: 'Outfit', sans-serif;
+            font-size: 28px;
+            font-weight: 900;
+            color: var(--text-color);
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .logo span {
+            color: var(--primary-color);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 35px;
+        }
+
+        nav a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: var(--primary-color);
+            transition: var(--transition);
+        }
+
+        nav a:hover {
+            color: var(--text-color);
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        .cart-btn {
+            background: var(--primary-color);
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 30px;
+            font-weight: 600;
+            font-family: 'Inter', sans-serif;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .cart-btn:hover {
+            background: #e03600;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(255, 62, 0, 0.3);
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 0 50px;
+            background: linear-gradient(135deg, #1a1a1a 0%, #000000 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            top: -20%;
+            right: -10%;
+            width: 60%;
+            height: 120%;
+            background: radial-gradient(circle, rgba(255,62,0,0.15) 0%, rgba(0,0,0,0) 70%);
+            z-index: 0;
+            animation: pulse 4s infinite alternate;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 0.8; }
+            100% { transform: scale(1.05); opacity: 1; }
+        }
+
+        .hero-content {
+            max-width: 650px;
+            z-index: 1;
+            animation: slideUp 1s ease-out forwards;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero h1 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 85px;
+            font-weight: 900;
+            line-height: 1.05;
+            margin-bottom: 25px;
+            text-transform: uppercase;
+            letter-spacing: -1px;
+        }
+
+        .hero h1 span {
+            color: var(--primary-color);
+            display: inline-block;
+        }
+
+        .hero p {
+            font-size: 18px;
+            color: var(--text-muted);
+            margin-bottom: 45px;
+            max-width: 500px;
+        }
+
+        .btn-large {
+            display: inline-flex;
+            align-items: center;
+            background: var(--text-color);
+            color: var(--bg-color);
+            padding: 16px 45px;
+            font-size: 16px;
+            font-weight: 800;
+            text-decoration: none;
+            text-transform: uppercase;
+            border-radius: 50px;
+            transition: var(--transition);
+        }
+
+        .btn-large:hover {
+            background: var(--primary-color);
+            color: white;
+            transform: scale(1.05);
+            box-shadow: 0 15px 30px rgba(255, 62, 0, 0.4);
+        }
+
+        /* Products Section */
+        .products {
+            padding: 120px 50px;
+            background: var(--secondary-color);
+            position: relative;
+        }
+
+        .section-title {
+            font-family: 'Outfit', sans-serif;
+            font-size: 45px;
+            font-weight: 900;
+            text-align: center;
+            margin-bottom: 70px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .section-title span {
+            color: var(--primary-color);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 40px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 24px;
+            padding: 25px;
+            border: 1px solid rgba(255,255,255,0.03);
+            backdrop-filter: blur(10px);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(180deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0) 100%);
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .card:hover {
+            transform: translateY(-12px);
+            border-color: rgba(255, 62, 0, 0.4);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.6);
+        }
+
+        .card:hover::before {
+            opacity: 1;
+        }
+
+        .card-img {
+            width: 100%;
+            height: 280px;
+            background: #222;
+            border-radius: 16px;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 80px;
+            transition: var(--transition);
+            position: relative;
+            z-index: 1;
+        }
+
+        .card:hover .card-img {
+            background: #2a2a2a;
+            transform: scale(1.02);
+        }
+
+        .tag {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: var(--primary-color);
+            color: white;
+            font-size: 12px;
+            font-weight: 800;
+            padding: 5px 12px;
+            border-radius: 20px;
+            text-transform: uppercase;
+        }
+
+        .card h3 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 26px;
+            margin-bottom: 8px;
+            z-index: 1;
+        }
+        
+        .card .desc {
+            color: var(--text-muted);
+            font-size: 14px;
+            margin-bottom: 20px;
+            flex-grow: 1;
+            z-index: 1;
+        }
+
+        .card-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            z-index: 1;
+            margin-top: auto;
+        }
+
+        .price {
+            font-family: 'Outfit', sans-serif;
+            font-size: 28px;
+            font-weight: 900;
+            color: white;
+        }
+
+        .btn-small {
+            background: transparent;
+            color: var(--text-color);
+            border: 2px solid rgba(255,255,255,0.2);
+            padding: 12px 20px;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .card:hover .btn-small {
+            background: var(--primary-color);
+            border-color: var(--primary-color);
+            color: white;
+        }
+
+        /* Banner */
+        .promo-banner {
+            background: var(--primary-color);
+            padding: 80px 50px;
+            text-align: center;
+            color: white;
+        }
+
+        .promo-banner h2 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 40px;
+            font-weight: 900;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+
+        .promo-banner p {
+            font-size: 18px;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+
+        .promo-btn {
+            background: white;
+            color: var(--primary-color);
+            padding: 15px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 800;
+            text-transform: uppercase;
+            display: inline-block;
+            transition: var(--transition);
+        }
+
+        .promo-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        /* Footer */
+        footer {
+            padding: 60px 50px 30px;
+            background: #050505;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+            max-width: 1400px;
+            margin: 0 auto 40px;
+        }
+
+        .footer-col h4 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 20px;
+            margin-bottom: 20px;
+            color: white;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-col ul a {
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-col ul a:hover {
+            color: var(--primary-color);
+        }
+
+        .copyright {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 14px;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+
+        @media (max-width: 900px) {
+            .hero h1 { font-size: 60px; }
+            header { padding: 20px 30px; }
+            .hero { padding: 0 30px; }
+            .products { padding: 80px 30px; }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 50px; }
+            nav ul { display: none; } /* En un caso real, aquí iría un menú hamburguesa */
+            .hero-content { text-align: center; margin: 0 auto; }
+            .hero { align-items: center; justify-content: center; }
+            .hero::after { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="#" class="logo">Sport<span>X</span></a>
+        <nav>
+            <ul>
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#productos">Colección</a></li>
+                <li><a href="#ofertas">Ofertas</a></li>
+            </ul>
+        </nav>
+        <button class="cart-btn">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+            Carrito (0)
+        </button>
+    </header>
+
+    <section class="hero" id="inicio">
+        <div class="hero-content">
+            <h1>Supera tus<br><span>Límites</span></h1>
+            <p>Equipamiento deportivo premium para atletas exigentes. Diseñado con tecnología de punta para maximizar tu rendimiento y llevarte a la victoria.</p>
+            <a href="#productos" class="btn-large">Explorar Colección</a>
+        </div>
+    </section>
+
+    <section class="products" id="productos">
+        <h2 class="section-title">Nueva <span>Colección</span></h2>
+        <div class="grid">
+            <!-- Producto 1 -->
+            <div class="card">
+                <div class="card-img">
+                    <span class="tag">Nuevo</span>
+                    👟
+                </div>
+                <h3>X-Runner Pro V2</h3>
+                <p class="desc">Zapatillas de running con amortiguación reactiva y malla transpirable.</p>
+                <div class="card-footer">
+                    <p class="price">$129.99</p>
+                    <button class="btn-small">+</button>
+                </div>
+            </div>
+            <!-- Producto 2 -->
+            <div class="card">
+                <div class="card-img">👕</div>
+                <h3>Camiseta AeroFit</h3>
+                <p class="desc">Tejido de compresión ultraligero que absorbe el sudor instantáneamente.</p>
+                <div class="card-footer">
+                    <p class="price">$45.00</p>
+                    <button class="btn-small">+</button>
+                </div>
+            </div>
+            <!-- Producto 3 -->
+            <div class="card">
+                <div class="card-img">🎒</div>
+                <h3>Mochila Tactical 30L</h3>
+                <p class="desc">Compartimentos impermeables y diseño ergonómico para cualquier aventura.</p>
+                <div class="card-footer">
+                    <p class="price">$89.50</p>
+                    <button class="btn-small">+</button>
+                </div>
+            </div>
+            <!-- Producto 4 -->
+            <div class="card">
+                <div class="card-img">
+                    <span class="tag">Popular</span>
+                    ⌚
+                </div>
+                <h3>SportWatch Elite</h3>
+                <p class="desc">Monitor de ritmo cardíaco, GPS integrado y resistencia al agua 50m.</p>
+                <div class="card-footer">
+                    <p class="price">$199.99</p>
+                    <button class="btn-small">+</button>
+                </div>
+            </div>
+            <!-- Producto 5 -->
+            <div class="card">
+                <div class="card-img">🥊</div>
+                <h3>Guantes Pro-Strike</h3>
+                <p class="desc">Cuero sintético premium con soporte avanzado para muñecas.</p>
+                <div class="card-footer">
+                    <p class="price">$55.00</p>
+                    <button class="btn-small">+</button>
+                </div>
+            </div>
+            <!-- Producto 6 -->
+            <div class="card">
+                <div class="card-img">🚴‍♂️</div>
+                <h3>Casco AeroDynamic</h3>
+                <p class="desc">Diseño ultraligero probado en túnel de viento para máxima velocidad.</p>
+                <div class="card-footer">
+                    <p class="price">$110.00</p>
+                    <button class="btn-small">+</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="promo-banner" id="ofertas">
+        <h2>Únete al Club SportX</h2>
+        <p>Regístrate hoy y obtén un 20% de descuento en tu primera compra de equipamiento profesional.</p>
+        <a href="#" class="promo-btn">Obtener Descuento</a>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-col">
+                <h4><a href="#" class="logo" style="font-size: 24px;">Sport<span>X</span></a></h4>
+                <p style="color: var(--text-muted); font-size: 14px; margin-top: 15px;">Equipando a los campeones del mañana con la tecnología de hoy.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Tienda</h4>
+                <ul>
+                    <li><a href="#">Calzado</a></li>
+                    <li><a href="#">Ropa Deportiva</a></li>
+                    <li><a href="#">Accesorios</a></li>
+                    <li><a href="#">Equipamiento</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Soporte</h4>
+                <ul>
+                    <li><a href="#">Envíos y Devoluciones</a></li>
+                    <li><a href="#">Guía de Tallas</a></li>
+                    <li><a href="#">Preguntas Frecuentes</a></li>
+                    <li><a href="#">Contacto</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Legal</h4>
+                <ul>
+                    <li><a href="#">Términos y Condiciones</a></li>
+                    <li><a href="#">Política de Privacidad</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2026 SportX. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
